@@ -8,6 +8,8 @@ interface VocabularyEntry {
     english: string;
     acceptedVariants: string[];
     notes: string | null;
+    example: string | null;
+    tips: string | null;
     createdAt: string;
     updatedAt: string;
 }
@@ -32,6 +34,8 @@ export default function LibraryPage() {
     const [formEnglish, setFormEnglish] = useState('');
     const [formVariants, setFormVariants] = useState('');
     const [formNotes, setFormNotes] = useState('');
+    const [formExample, setFormExample] = useState('');
+    const [formTips, setFormTips] = useState('');
     const [isSaving, setIsSaving] = useState(false);
 
     // Bulk import state
@@ -61,6 +65,8 @@ export default function LibraryPage() {
         setFormEnglish('');
         setFormVariants('');
         setFormNotes('');
+        setFormExample('');
+        setFormTips('');
         setEditingEntry(null);
     };
 
@@ -69,6 +75,8 @@ export default function LibraryPage() {
         setFormEnglish(entry.english);
         setFormVariants(entry.acceptedVariants.join(', '));
         setFormNotes(entry.notes || '');
+        setFormExample(entry.example || '');
+        setFormTips(entry.tips || '');
         setEditingEntry(entry);
         setShowAddModal(true);
     };
@@ -84,6 +92,8 @@ export default function LibraryPage() {
                     .map((v) => v.trim())
                     .filter(Boolean),
                 notes: formNotes.trim() || null,
+                example: formExample.trim() || null,
+                tips: formTips.trim() || null,
             };
 
             if (editingEntry) {
@@ -308,6 +318,8 @@ export default function LibraryPage() {
                                     <th className="text-left px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider">French</th>
                                     <th className="text-left px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider">English</th>
                                     <th className="text-left px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider hidden md:table-cell">Variants</th>
+                                    <th className="text-left px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider hidden lg:table-cell">Example</th>
+                                    <th className="text-left px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider hidden lg:table-cell">Tips</th>
                                     <th className="text-right px-5 py-3 text-xs font-medium text-surface-500 uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead>
@@ -328,6 +340,20 @@ export default function LibraryPage() {
                                                     </span>
                                                 ))}
                                             </div>
+                                        </td>
+                                        <td className="px-5 py-3 hidden lg:table-cell">
+                                            {entry.example && (
+                                                <p className="text-xs text-surface-500 italic leading-relaxed max-w-[200px] truncate" title={entry.example}>
+                                                    {entry.example}
+                                                </p>
+                                            )}
+                                        </td>
+                                        <td className="px-5 py-3 hidden lg:table-cell">
+                                            {entry.tips && (
+                                                <p className="text-xs text-surface-500 leading-relaxed max-w-[200px] truncate" title={entry.tips}>
+                                                    {entry.tips}
+                                                </p>
+                                            )}
                                         </td>
                                         <td className="px-5 py-3 text-right">
                                             <div className="flex items-center justify-end gap-1">
@@ -416,6 +442,26 @@ export default function LibraryPage() {
                                     onChange={(e) => setFormVariants(e.target.value)}
                                     className="w-full px-3 py-2 border border-surface-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                                     placeholder="e.g., consistently, continuously"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-surface-700 mb-1">Example Sentence (optional)</label>
+                                <input
+                                    type="text"
+                                    value={formExample}
+                                    onChange={(e) => setFormExample(e.target.value)}
+                                    className="w-full px-3 py-2 border border-surface-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                    placeholder="e.g., The company has been growing steadily."
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-surface-700 mb-1">Tips (optional)</label>
+                                <input
+                                    type="text"
+                                    value={formTips}
+                                    onChange={(e) => setFormTips(e.target.value)}
+                                    className="w-full px-3 py-2 border border-surface-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                    placeholder="e.g., Think of 'constant' → steadily"
                                 />
                             </div>
                             <div>

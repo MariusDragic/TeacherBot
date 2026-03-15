@@ -65,6 +65,8 @@ export async function POST(request: NextRequest) {
             french: entry.french,
             english: entry.english,
             acceptedVariants: JSON.parse(entry.acceptedVariants) as string[],
+            example: entry.example,
+            tips: entry.tips,
         }));
 
         return NextResponse.json({

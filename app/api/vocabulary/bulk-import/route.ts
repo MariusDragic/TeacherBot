@@ -20,6 +20,8 @@ export async function POST(request: NextRequest) {
                         english: entry.english,
                         acceptedVariants: JSON.stringify(entry.acceptedVariants),
                         notes: entry.notes ?? null,
+                        example: entry.example ?? null,
+                        tips: entry.tips ?? null,
                     },
                 });
                 results.push({ ...result, acceptedVariants: JSON.parse(result.acceptedVariants) });

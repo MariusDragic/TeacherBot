@@ -24,6 +24,8 @@ export async function PUT(
             data.acceptedVariants = JSON.stringify(validated.acceptedVariants);
         }
         if (validated.notes !== undefined) data.notes = validated.notes ?? null;
+        if (validated.example !== undefined) data.example = validated.example ?? null;
+        if (validated.tips !== undefined) data.tips = validated.tips ?? null;
 
         const entry = await prisma.vocabularyEntry.update({
             where: { id: entryId },

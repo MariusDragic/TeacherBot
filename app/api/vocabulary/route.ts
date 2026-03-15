@@ -45,6 +45,8 @@ export async function POST(request: NextRequest) {
                 english: validated.english,
                 acceptedVariants: JSON.stringify(validated.acceptedVariants),
                 notes: validated.notes ?? null,
+                example: validated.example ?? null,
+                tips: validated.tips ?? null,
             },
         });
 

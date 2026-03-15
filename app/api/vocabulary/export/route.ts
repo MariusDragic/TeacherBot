@@ -13,6 +13,8 @@ export async function GET() {
             english: e.english,
             acceptedVariants: JSON.parse(e.acceptedVariants) as string[],
             notes: e.notes,
+            example: e.example,
+            tips: e.tips,
         }));
 
         return NextResponse.json(parsed);

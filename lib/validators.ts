@@ -5,6 +5,8 @@ export const vocabularyEntrySchema = z.object({
     english: z.string().min(1, 'English text is required').trim(),
     acceptedVariants: z.array(z.string().trim()).default([]),
     notes: z.string().trim().nullable().optional(),
+    example: z.string().trim().nullable().optional(),
+    tips: z.string().trim().nullable().optional(),
 });
 
 export const vocabularyUpdateSchema = vocabularyEntrySchema.partial();

@@ -8,6 +8,8 @@ interface Question {
     french: string;
     english: string;
     acceptedVariants: string[];
+    example: string | null;
+    tips: string | null;
 }
 
 interface AnswerResult {
@@ -367,12 +369,38 @@ export default function PlayPage() {
                         </div>
 
                         {showAnswer && (
-                            <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
-                                <span className="font-medium">Answer:</span> {currentQuestion.english}
-                                {currentQuestion.acceptedVariants.length > 0 && (
-                                    <span className="text-amber-600 ml-2">
-                                        (also: {currentQuestion.acceptedVariants.join(', ')})
-                                    </span>
+                            <div className="space-y-2">
+                                <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
+                                    <span className="font-medium">Answer:</span> {currentQuestion.english}
+                                    {currentQuestion.acceptedVariants.length > 0 && (
+                                        <span className="text-amber-600 ml-2">
+                                            (also: {currentQuestion.acceptedVariants.join(', ')})
+                                        </span>
+                                    )}
+                                </div>
+
+                                {currentQuestion.example && (
+                                    <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-800 flex gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        </svg>
+                                        <div>
+                                            <span className="font-medium">Example:</span>{' '}
+                                            <span className="italic">{currentQuestion.example}</span>
+                                        </div>
+                                    </div>
+                                )}
+                                {currentQuestion.tips && (
+                                    <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-sm text-purple-800 flex gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="16" x2="12" y2="12" />
+                                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                                        </svg>
+                                        <div>
+                                            <span className="font-medium">Tip:</span> {currentQuestion.tips}
+                                        </div>
+                                    </div>
                                 )}
                             </div>
                         )}
@@ -442,6 +470,35 @@ export default function PlayPage() {
                         <div className="p-3 bg-surface-50 rounded-xl">
                             <p className="text-sm text-surface-600">{currentFeedback.explanation}</p>
                         </div>
+
+                        {/* Show example & tips in feedback */}
+                        {currentQuestion && (currentQuestion.example || currentQuestion.tips) && (
+                            <div className="space-y-2">
+                                {currentQuestion.example && (
+                                    <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-800 flex gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        </svg>
+                                        <div>
+                                            <span className="font-medium">Example:</span>{' '}
+                                            <span className="italic">{currentQuestion.example}</span>
+                                        </div>
+                                    </div>
+                                )}
+                                {currentQuestion.tips && (
+                                    <div className="p-3 bg-purple-50 border border-purple-200 rounded-xl text-sm text-purple-800 flex gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 mt-0.5 flex-shrink-0 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <line x1="12" y1="16" x2="12" y2="12" />
+                                            <line x1="12" y1="8" x2="12.01" y2="8" />
+                                        </svg>
+                                        <div>
+                                            <span className="font-medium">Tip:</span> {currentQuestion.tips}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     <button
