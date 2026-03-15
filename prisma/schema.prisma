@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model VocabularyEntry {
+  id               Int              @id @default(autoincrement())
+  french           String
+  english          String
+  acceptedVariants String           @default("[]") // JSON array of strings
+  notes            String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  answers          TrainingAnswer[]
+
+  @@unique([french, english])
+}
+
+model TrainingSession {
+  id             Int              @id @default(autoincrement())
+  startedAt      DateTime         @default(now())
+  completedAt    DateTime?
+  totalQuestions  Int
+  totalScore     Float            @default(0)
+  percentage     Float            @default(0)
+  answers        TrainingAnswer[]
+}
+
+model TrainingAnswer {
+  id                 Int              @id @default(autoincrement())
+  sessionId          Int
+  vocabularyEntryId  Int
+  questionIndex      Int
+  promptFrench       String
+  expectedEnglish    String
+  userAnswer         String
+  score              Float
+  verdict            String
+  explanation        String
+  matchedTarget      String?
+  createdAt          DateTime         @default(now())
+
+  session            TrainingSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  vocabularyEntry    VocabularyEntry  @relation(fields: [vocabularyEntryId], references: [id], onDelete: Cascade)
+}
+
+model Settings {
+  id                    Int      @id @default(1)
+  sessionSize           Int      @default(15)
+  useSemanticGrading    Boolean  @default(true)
+  showAcceptedVariants  Boolean  @default(true)
+  gradingStrictness     String   @default("balanced") // strict, balanced, lenient
+  mistralModel          String   @default("mistral-small-latest")
+}
